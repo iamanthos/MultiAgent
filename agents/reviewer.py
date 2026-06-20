@@ -26,7 +26,6 @@ def reviewer_node(state):
     )
 
     return {
-
         "answer":
         response.content
     }

@@ -18,7 +18,7 @@ def writer_node(state):
     )
 
     print(
-        "\n===== REPORT ====="
+        "\n===== WRITER REPORT ====="
     )
 
     print(
@@ -26,10 +26,6 @@ def writer_node(state):
     )
 
     return {
-
         "report":
-        response.content,
-
-        "answer":
         response.content
     }
