@@ -19,6 +19,10 @@ from agents.writer import (
     writer_node
 )
 
+from agents.reviewer import (
+    reviewer_node
+)
+
 
 builder = StateGraph(
     AgentState
@@ -39,6 +43,11 @@ builder.add_node(
     writer_node
 )
 
+builder.add_node(
+    "reviewer",
+    reviewer_node
+)
+
 builder.set_entry_point(
     "supervisor"
 )
@@ -55,6 +64,11 @@ builder.add_edge(
 
 builder.add_edge(
     "writer",
+    "reviewer"
+)
+
+builder.add_edge(
+    "reviewer",
     END
 )
 
