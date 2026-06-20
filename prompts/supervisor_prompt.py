@@ -1,13 +1,34 @@
 SUPERVISOR_PROMPT = """
 You are a supervisor.
 
-The user task is:
+Decide which agent should handle
+the user's request.
+
+Routes:
+
+calculator
+researcher
+chat
+
+User Query:
 
 {query}
 
 Return JSON only:
 
 {{
-    "task":"research"
+    "route":"calculator"
+}}
+
+OR
+
+{{
+    "route":"researcher"
+}}
+
+OR
+
+{{
+    "route":"chat"
 }}
 """

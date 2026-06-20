@@ -23,14 +23,36 @@ from agents.reviewer import (
     reviewer_node
 )
 
+from agents.calculator import (
+    calculator_node
+)
+
+from agents.chat import (
+    chat_node
+)
+
+
+def route_decision(state):
+
+    return state["route"]
+
 
 builder = StateGraph(
     AgentState
 )
 
+# ====================
+# Nodes
+# ====================
+
 builder.add_node(
     "supervisor",
     supervisor_node
+)
+
+builder.add_node(
+    "calculator",
+    calculator_node
 )
 
 builder.add_node(
@@ -48,14 +70,36 @@ builder.add_node(
     reviewer_node
 )
 
+builder.add_node(
+    "chat",
+    chat_node
+)
+
+# ====================
+# Entry Point
+# ====================
+
 builder.set_entry_point(
     "supervisor"
 )
 
-builder.add_edge(
+# ====================
+# Conditional Routing
+# ====================
+
+builder.add_conditional_edges(
     "supervisor",
-    "researcher"
+    route_decision,
+    {
+        "calculator": "calculator",
+        "researcher": "researcher",
+        "chat": "chat"
+    }
 )
+
+# ====================
+# Research Pipeline
+# ====================
 
 builder.add_edge(
     "researcher",
@@ -69,6 +113,20 @@ builder.add_edge(
 
 builder.add_edge(
     "reviewer",
+    END
+)
+
+# ====================
+# Direct Routes
+# ====================
+
+builder.add_edge(
+    "calculator",
+    END
+)
+
+builder.add_edge(
+    "chat",
     END
 )
 

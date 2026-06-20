@@ -5,6 +5,8 @@ class AgentState(TypedDict, total=False):
 
     query: str
 
+    route: str
+
     task: str
 
     research: str

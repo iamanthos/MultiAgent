@@ -20,13 +20,11 @@ def supervisor_node(state):
     )
 
     print(
-        "\n===== SUPERVISOR RAW ====="
+        "\n===== SUPERVISOR ====="
     )
 
     print(
-        repr(
-            response.content
-        )
+        response.content
     )
 
     data = json.loads(
@@ -34,6 +32,6 @@ def supervisor_node(state):
     )
 
     return {
-        "task":
-        data["task"]
+        "route":
+        data["route"]
     }
