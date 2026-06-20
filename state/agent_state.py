@@ -7,11 +7,11 @@ class AgentState(TypedDict, total=False):
 
     route: str
 
-    research_a: str
-    research_b: str
-    research_c: str
+    research_output: str
 
-    research: str
+    finance_output: str
+
+    rag_output: str
 
     report: str
 

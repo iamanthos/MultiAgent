@@ -1,20 +1,20 @@
 from config import llm
 
-from prompts.researcher_b_prompt import (
-    RESEARCHER_B_PROMPT
+from prompts.finance_prompt import (
+    FINANCE_PROMPT
 )
 
 
-def researcher_b_node(state):
+def finance_agent_node(state):
 
     response = llm.invoke(
-        RESEARCHER_B_PROMPT.format(
+        FINANCE_PROMPT.format(
             query=state["query"]
         )
     )
 
     print(
-        "\n===== RESEARCHER B ====="
+        "\n===== FINANCE AGENT ====="
     )
 
     print(
@@ -22,6 +22,6 @@ def researcher_b_node(state):
     )
 
     return {
-        "research_b":
+        "finance_output":
         response.content
     }

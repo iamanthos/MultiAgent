@@ -19,28 +19,20 @@ from agents.calculator import (
     calculator_node
 )
 
-from agents.research_dispatcher import (
-    research_dispatcher_node
+from agents.research_agent import (
+    research_agent_node
 )
 
-from agents.researcher_a import (
-    researcher_a_node
+from agents.finance_agent import (
+    finance_agent_node
 )
 
-from agents.researcher_b import (
-    researcher_b_node
+from agents.rag_agent import (
+    rag_agent_node
 )
 
-from agents.researcher_c import (
-    researcher_c_node
-)
-
-from agents.research_merger import (
-    research_merger_node
-)
-
-from agents.writer import (
-    writer_node
+from agents.aggregator import (
+    aggregator_node
 )
 
 from agents.reviewer import (
@@ -61,10 +53,6 @@ builder = StateGraph(
     AgentState
 )
 
-# =====================
-# Core Nodes
-# =====================
-
 builder.add_node(
     "supervisor",
     supervisor_node
@@ -80,42 +68,24 @@ builder.add_node(
     calculator_node
 )
 
-# =====================
-# Research Nodes
-# =====================
-
 builder.add_node(
-    "research_dispatcher",
-    research_dispatcher_node
+    "research_agent",
+    research_agent_node
 )
 
 builder.add_node(
-    "researcher_a",
-    researcher_a_node
+    "finance_agent",
+    finance_agent_node
 )
 
 builder.add_node(
-    "researcher_b",
-    researcher_b_node
+    "rag_agent",
+    rag_agent_node
 )
 
 builder.add_node(
-    "researcher_c",
-    researcher_c_node
-)
-
-builder.add_node(
-    "research_merger",
-    research_merger_node
-)
-
-# =====================
-# Writing Nodes
-# =====================
-
-builder.add_node(
-    "writer",
-    writer_node
+    "aggregator",
+    aggregator_node
 )
 
 builder.add_node(
@@ -128,17 +98,9 @@ builder.add_node(
     evaluator_node
 )
 
-# =====================
-# Entry Point
-# =====================
-
 builder.set_entry_point(
     "supervisor"
 )
-
-# =====================
-# Dynamic Routing
-# =====================
 
 builder.add_conditional_edges(
     "supervisor",
@@ -146,55 +108,27 @@ builder.add_conditional_edges(
     {
         "chat": "chat",
         "calculator": "calculator",
-        "researcher": "research_dispatcher"
+        "researcher": "research_agent"
     }
 )
 
-# =====================
-# Parallel Research
-# =====================
-
 builder.add_edge(
-    "research_dispatcher",
-    "researcher_a"
+    "research_agent",
+    "finance_agent"
 )
 
 builder.add_edge(
-    "research_dispatcher",
-    "researcher_b"
+    "finance_agent",
+    "rag_agent"
 )
 
 builder.add_edge(
-    "research_dispatcher",
-    "researcher_c"
+    "rag_agent",
+    "aggregator"
 )
 
 builder.add_edge(
-    "researcher_a",
-    "research_merger"
-)
-
-builder.add_edge(
-    "researcher_b",
-    "research_merger"
-)
-
-builder.add_edge(
-    "researcher_c",
-    "research_merger"
-)
-
-# =====================
-# Report Pipeline
-# =====================
-
-builder.add_edge(
-    "research_merger",
-    "writer"
-)
-
-builder.add_edge(
-    "writer",
+    "aggregator",
     "reviewer"
 )
 
@@ -207,10 +141,6 @@ builder.add_edge(
     "evaluator",
     END
 )
-
-# =====================
-# Direct Routes
-# =====================
 
 builder.add_edge(
     "chat",

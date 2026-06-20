@@ -36,10 +36,17 @@ EVALUATION
 """
 
     return {
-
         "evaluation":
         response.content,
 
         "answer":
-        final_answer
+        f"""
+    {state["answer"]}
+
+    ====================
+
+    EVALUATION
+
+    {response.content}
+    """
     }

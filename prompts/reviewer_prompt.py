@@ -1,18 +1,16 @@
 REVIEWER_PROMPT = """
-You are a senior reviewer.
+You are an expert reviewer.
 
 Review the report below.
 
 Improve:
-
-1. Accuracy
-2. Clarity
-3. Structure
-4. Professional writing
-
-Return the improved report only.
+- Clarity
+- Accuracy
+- Structure
 
 Report:
 
 {report}
+
+Return the improved report.
 """

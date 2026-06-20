@@ -1,20 +1,20 @@
 from config import llm
 
-from prompts.researcher_a_prompt import (
-    RESEARCHER_A_PROMPT
+from prompts.research_prompt import (
+    RESEARCH_PROMPT
 )
 
 
-def researcher_a_node(state):
+def research_agent_node(state):
 
     response = llm.invoke(
-        RESEARCHER_A_PROMPT.format(
+        RESEARCH_PROMPT.format(
             query=state["query"]
         )
     )
 
     print(
-        "\n===== RESEARCHER A ====="
+        "\n===== RESEARCH AGENT ====="
     )
 
     print(
@@ -22,6 +22,6 @@ def researcher_a_node(state):
     )
 
     return {
-        "research_a":
+        "research_output":
         response.content
     }
